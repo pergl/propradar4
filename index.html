@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Automated Real Estate Alerts | PropRadar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#0F172A',
+                            cyan: '#06B6D4',
+                            emerald: '#10B981',
+                        }
+                    },
+                    animation: {
+                        blob: "blob 7s infinite",
+                    },
+                    keyframes: {
+                        blob: {
+                            "0%": { transform: "translate(0px, 0px) scale(1)" },
+                            "33%": { transform: "translate(30px, -50px) scale(1.1)" },
+                            "66%": { transform: "translate(-20px, 20px) scale(0.9)" },
+                            "100%": { transform: "translate(0px, 0px) scale(1)" },
+                        },
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .animation-delay-2000 {
+            animation-delay: 2s;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-cyan-200 selection:text-cyan-900">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <a href="index.html"
+                        class="text-2xl font-bold font-heading text-brand-navy flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-brand-cyan" viewBox="0 0 256 256">
+                            <path fill="currentColor"
+                                d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m45.66-101.66a8 8 0 0 1 0 11.32l-32 32a8 8 0 0 1-11.32-11.32l18.34-18.34H96a8 8 0 0 1 0-16h52.69l-18.35-18.34a8 8 0 0 1 11.32-11.32Z" />
+                        </svg>
+                        PropRadar
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#features"
+                        class="text-slate-600 hover:text-brand-cyan font-medium transition-colors">Features</a>
+                    <a href="#pricing"
+                        class="text-slate-600 hover:text-brand-cyan font-medium transition-colors">Accurate Pricing</a>
+                    <a href="#how-it-works"
+                        class="text-slate-600 hover:text-brand-cyan font-medium transition-colors">How It Works</a>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="#" class="text-slate-900 font-medium hover:text-brand-cyan transition-colors">Log In</a>
+                    <a href="#pricing"
+                        class="bg-brand-navy text-white px-5 py-2.5 rounded-full font-medium hover:bg-brand-navy/90 transition-colors shadow-lg shadow-brand-navy/20">
+                        Get Started
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button class="text-slate-600">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-slate-50">
+        <div class="absolute inset-0 -z-10">
+            <div
+                class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full max-w-7xl opacity-30 pointer-events-none">
+                <div
+                    class="absolute top-20 right-0 w-96 h-96 bg-brand-cyan/20 rounded-full blur-3xl mix-blend-multiply animate-blob">
+                </div>
+                <div
+                    class="absolute top-40 left-0 w-96 h-96 bg-brand-emerald/20 rounded-full blur-3xl mix-blend-multiply animate-blob animation-delay-2000">
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div
+                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-navy/5 border border-brand-navy/10 text-brand-navy text-sm font-medium mb-8">
+                <span class="flex h-2 w-2 rounded-full bg-brand-emerald"></span>
+                Now monitoring 50+ listing sources
+            </div>
+
+            <h1 class="text-5xl md:text-7xl font-bold font-heading text-slate-900 tracking-tight mb-8">
+                Stop Searching. <br />
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan to-brand-emerald">Start
+                    Closing.</span>
+            </h1>
+
+            <p class="text-xl text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed">
+                Automated property monitoring for land, apartments, and houses.
+                We scan the market 24/7 and deliver high-signal alerts directly to your inbox.
+            </p>
+
+            <div class="max-w-md mx-auto mb-12">
+                <form class="flex gap-2 p-2 bg-white rounded-full shadow-xl shadow-slate-200/50 border border-slate-100"
+                    onsubmit="event.preventDefault(); alert('Thanks for your interest!');">
+                    <input type="email" placeholder="Enter your email address"
+                        class="flex-1 px-6 py-3 bg-transparent border-none focus:ring-0 placeholder:text-slate-400 text-slate-900 w-full outline-none"
+                        required />
+                    <button type="submit"
+                        class="bg-brand-navy text-white px-8 py-3 rounded-full font-medium hover:bg-brand-navy/90 transition-all hover:scale-105 active:scale-95 whitespace-nowrap">
+                        Get Early Access
+                    </button>
+                </form>
+                <p class="text-xs text-slate-500 mt-4">No credit card required. 14-day free trial.</p>
+            </div>
+
+            <!-- Social Proof -->
+            <p class="text-sm font-medium text-slate-400 mb-6 uppercase tracking-wider">Trusted by investors closing
+                deals on</p>
+            <div
+                class="flex flex-wrap justify-center gap-x-8 gap-y-4 text-slate-400 font-heading font-bold text-xl opacity-60">
+                <span>ZILLOW</span>
+                <span>REDFIN</span>
+                <span>MLS</span>
+                <span>LOOPNET</span>
+                <span>CRAIGSLIST</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold font-heading text-slate-900 mb-4">
+                    High-Signal Alerts, <span class="text-brand-cyan">Zero Noise</span>
+                </h2>
+                <p class="text-lg text-slate-600">
+                    Most listing sites are designed for browsing. PropRadar is designed for <span
+                        class="font-bold text-slate-900">buying</span>.
+                    We eliminate the manual work of searching.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div
+                    class="p-8 bg-white rounded-3xl border border-slate-100 shadow-xl shadow-slate-200/50 hover:shadow-2xl hover:shadow-slate-200/80 transition-all duration-300 hover:-translate-y-1 group">
+                    <div
+                        class="w-14 h-14 rounded-2xl bg-brand-cyan/10 text-brand-cyan flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold font-heading text-slate-900 mb-3">Real-Time Monitoring</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Our crawlers scan 50+ listing sources every 15 minutes. We catch price drops and new listings
+                        faster than Zillow alerts.
+                    </p>
+                </div>
+                <!-- Feature 2 -->
+                <div
+                    class="p-8 bg-white rounded-3xl border border-slate-100 shadow-xl shadow-slate-200/50 hover:shadow-2xl hover:shadow-slate-200/80 transition-all duration-300 hover:-translate-y-1 group">
+                    <div
+                        class="w-14 h-14 rounded-2xl bg-brand-cyan/10 text-brand-cyan flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold font-heading text-slate-900 mb-3">Smart Filtering AI</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Don't just filter by zip code. Filter by 'Undervalued', 'Fixer Upper Potential', or 'High Rental
+                        Yield'. Our AI does the math.
+                    </p>
+                </div>
+                <!-- Feature 3 -->
+                <div
+                    class="p-8 bg-white rounded-3xl border border-slate-100 shadow-xl shadow-slate-200/50 hover:shadow-2xl hover:shadow-slate-200/80 transition-all duration-300 hover:-translate-y-1 group">
+                    <div
+                        class="w-14 h-14 rounded-2xl bg-brand-cyan/10 text-brand-cyan flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold font-heading text-slate-900 mb-3">Instant Multi-Channel Alerts</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Get notified via SMS, Email, or Web Push the second a deal matches your criteria. Speed is your
+                        competitive advantage.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="py-24 bg-slate-50 border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold font-heading text-slate-900 mb-6">
+                        How It Works
+                    </h2>
+                    <div class="space-y-8">
+                        <div class="flex gap-4">
+                            <div
+                                class="flex-shrink-0 w-8 h-8 rounded-full bg-brand-navy text-white flex items-center justify-center font-bold">
+                                1</div>
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 mb-2">Set Your Criteria</h3>
+                                <p class="text-slate-600">Define your buy box: Location, Price, ROI, Property Type.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div
+                                class="flex-shrink-0 w-8 h-8 rounded-full bg-brand-navy text-white flex items-center justify-center font-bold">
+                                2</div>
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 mb-2">We Monitor 24/7</h3>
+                                <p class="text-slate-600">Our bots scan MLS listings, auctions, and off-market
+                                    databases.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div
+                                class="flex-shrink-0 w-8 h-8 rounded-full bg-brand-navy text-white flex items-center justify-center font-bold">
+                                3</div>
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 mb-2">You Get Alerts</h3>
+                                <p class="text-slate-600">Receive instant notifications when a deal matches your
+                                    criteria.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div
+                                class="flex-shrink-0 w-8 h-8 rounded-full bg-brand-navy text-white flex items-center justify-center font-bold">
+                                4</div>
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 mb-2">Close Deals</h3>
+                                <p class="text-slate-600">Be the first to contact sellers and win the deal.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div
+                        class="aspect-square bg-gradient-to-tr from-brand-navy to-slate-900 rounded-3xl shadow-2xl p-8 flex items-center justify-center relative overflow-hidden">
+                        <div
+                            class="absolute inset-0 opacity-20 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-brand-cyan via-brand-navy to-transparent">
+                        </div>
+                        <div class="text-white text-center z-10">
+                            <p class="text-6xl font-black font-heading tracking-tighter mb-2">0.5s</p>
+                            <p class="text-xl text-brand-cyan">Latency</p>
+                            <p class="mt-8 text-sm opacity-60">Real-time market ingestion</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing (Vanilla JS implementation of Toggle) -->
+    <section id="pricing" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold font-heading text-slate-900 mb-4">Simple, Transparent Pricing
+                </h2>
+                <p class="text-lg text-slate-600">Pay for speed. Stop losing deals to faster investors.</p>
+            </div>
+
+            <!-- Toggle -->
+            <div class="flex flex-col items-center justify-center mb-16">
+                <div
+                    class="flex items-center gap-4 bg-white p-1 rounded-full border border-slate-200 shadow-sm relative">
+                    <button id="btn-monthly"
+                        class="px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 bg-brand-navy text-white shadow-md"
+                        onclick="switchPricing(false)">Monthly</button>
+                    <button id="btn-yearly"
+                        class="px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 text-slate-500 hover:text-slate-900"
+                        onclick="switchPricing(true)">Yearly <span class="ml-1 text-xs opacity-80">(Save
+                            20%)</span></button>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Scout -->
+                <div
+                    class="relative bg-white rounded-3xl p-8 border border-slate-100 shadow-lg shadow-slate-200/50 hover:-translate-y-2 transition-transform duration-300 flex flex-col">
+                    <div class="mb-8">
+                        <h3 class="text-xl font-bold font-heading text-slate-900">Scout</h3>
+                        <p class="text-slate-500 text-sm mt-2 h-10">For casual buyers watching the market.</p>
+                    </div>
+                    <div class="mb-8">
+                        <div class="flex items-end gap-1">
+                            <span class="text-4xl font-bold text-slate-900 price-scout">$29</span>
+                            <span class="text-slate-500 mb-1 period-text">/mo</span>
+                        </div>
+                        <p class="text-sm text-brand-emerald mt-2 font-medium hidden save-text">You save $58</p>
+                    </div>
+                    <ul class="space-y-4 mb-8 flex-1">
+                        <li class="flex items-start gap-3 text-sm text-slate-600"><svg
+                                class="h-5 w-5 text-brand-emerald" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M5 13l4 4L19 7" />
+                            </svg>3 Saved Searches</li>
+                        <li class="flex items-start gap-3 text-sm text-slate-600"><svg
+                                class="h-5 w-5 text-brand-emerald" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M5 13l4 4L19 7" />
+                            </svg>Daily Email Digest</li>
+                        <li class="flex items-start gap-3 text-sm text-slate-600"><svg
+                                class="h-5 w-5 text-brand-emerald" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M5 13l4 4L19 7" />
+                            </svg>30-Day Price History</li>
+                    </ul>
+                    <button
+                        class="w-full py-3 rounded-xl font-bold transition-colors bg-slate-100 text-slate-900 hover:bg-slate-200">Start
+                        Free Trial</button>
+                </div>
+
+                <!-- Investor -->
+                <div
+                    class="relative bg-white rounded-3xl p-8 border border-brand-cyan shadow-xl shadow-brand-cyan/10 ring-1 ring-brand-cyan hover:-translate-y-2 transition-transform duration-300 flex flex-col">
+                    <div
+                        class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-brand-cyan text-white px-4 py-1 rounded-full text-sm font-bold tracking-wide">
+                        MOST POPULAR</div>
+                    <div class="mb-8">
+                        <h3 class="text-xl font-bold font-heading text-slate-900">Investor</h3>
+                        <p class="text-slate-500 text-sm mt-2 h-10">For active investors who need speed.</p>
+                    </div>
+                    <div class="mb-8">
+                        <div class="flex items-end gap-1">
+                            <span class="text-4xl font-bold text-slate-900 price-investor">$99</span>
+                            <span class="text-slate-500 mb-1 period-text">/mo</span>
+                        </div>
+                        <p class="text-sm text-brand-emerald mt-2 font-medium hidden save-text">You save $198</p>
+                    </div>
+                    <ul class="space-y-4 mb-8 flex-1">
+                        <li class="flex items-start gap-3 text-sm text-slate-600"><svg
+                                class="h-5 w-5 text-brand-emerald" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M5 13l4 4L19 7" />
+                            </svg>Unlimited Search Profiles</li>
+                        <li class="flex items-start gap-3 text-sm text-slate-600"><svg
+                                class="h-5 w-5 text-brand-emerald" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M5 13l4 4L19 7" />
+                            </svg>Instant Alerts (15-min delay)</li>
+                        <li class="flex items-start gap-3 text-sm text-slate-600"><svg
+                                class="h-5 w-5 text-brand-emerald" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M5 13l4 4L19 7" />
+                            </svg>SMS & Push Notifications</li>
+                        <li class="flex items-start gap-3 text-sm text-slate-600"><svg
+                                class="h-5 w-5 text-brand-emerald" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M5 13l4 4L19 7" />
+                            </svg>1-Year Price History</li>
+                    </ul>
+                    <button
+                        class="w-full py-3 rounded-xl font-bold transition-colors bg-brand-cyan text-brand-navy hover:bg-brand-cyan/90">Get
+                        Investor Access</button>
+                </div>
+
+                <!-- Agency -->
+                <div
+                    class="relative bg-white rounded-3xl p-8 border border-slate-100 shadow-lg shadow-slate-200/50 hover:-translate-y-2 transition-transform duration-300 flex flex-col">
+                    <div class="mb-8">
+                        <h3 class="text-xl font-bold font-heading text-slate-900">Agency</h3>
+                        <p class="text-slate-500 text-sm mt-2 h-10">For teams and brokerages.</p>
+                    </div>
+                    <div class="mb-8">
+                        <div class="flex items-end gap-1">
+                            <span class="text-4xl font-bold text-slate-900 price-agency">$299</span>
+                            <span class="text-slate-500 mb-1 period-text">/mo</span>
+                        </div>
+                        <p class="text-sm text-brand-emerald mt-2 font-medium hidden save-text">You save $598</p>
+                    </div>
+                    <ul class="space-y-4 mb-8 flex-1">
+                        <li class="flex items-start gap-3 text-sm text-slate-600"><svg
+                                class="h-5 w-5 text-brand-emerald" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M5 13l4 4L19 7" />
+                            </svg>Everything in Investor</li>
+                        <li class="flex items-start gap-3 text-sm text-slate-600"><svg
+                                class="h-5 w-5 text-brand-emerald" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M5 13l4 4L19 7" />
+                            </svg>5 Team Seats</li>
+                        <li class="flex items-start gap-3 text-sm text-slate-600"><svg
+                                class="h-5 w-5 text-brand-emerald" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M5 13l4 4L19 7" />
+                            </svg>API Access</li>
+                    </ul>
+                    <button
+                        class="w-full py-3 rounded-xl font-bold transition-colors bg-slate-100 text-slate-900 hover:bg-slate-200">Contact
+                        Sales</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Script for Pricing Toggle -->
+    <script>
+        function switchPricing(isYearly) {
+            const btnMonthly = document.getElementById('btn-monthly');
+            const btnYearly = document.getElementById('btn-yearly');
+
+            const priceScout = document.querySelector('.price-scout');
+            const priceInvestor = document.querySelector('.price-investor');
+            const priceAgency = document.querySelector('.price-agency');
+            const periodTexts = document.querySelectorAll('.period-text');
+            const saveTexts = document.querySelectorAll('.save-text');
+
+            if (isYearly) {
+                // Style buttons
+                btnMonthly.className = "px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 text-slate-500 hover:text-slate-900";
+                btnYearly.className = "px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 bg-brand-navy text-white shadow-md";
+
+                // Update prices
+                priceScout.textContent = "$290";
+                priceInvestor.textContent = "$990";
+                priceAgency.textContent = "$2,990";
+
+                periodTexts.forEach(el => el.textContent = "/year");
+                saveTexts.forEach(el => el.classList.remove('hidden'));
+            } else {
+                // Style buttons
+                btnMonthly.className = "px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 bg-brand-navy text-white shadow-md";
+                btnYearly.className = "px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 text-slate-500 hover:text-slate-900";
+
+                // Update prices
+                priceScout.textContent = "$29";
+                priceInvestor.textContent = "$99";
+                priceAgency.textContent = "$299";
+
+                periodTexts.forEach(el => el.textContent = "/mo");
+                saveTexts.forEach(el => el.classList.add('hidden'));
+            }
+        }
+    </script>
+
+    <!-- CTA -->
+    <section class="py-20 bg-brand-navy relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none opacity-20">
+            <div class="absolute -top-20 -right-20 w-96 h-96 bg-brand-cyan rounded-full filter blur-[100px]"></div>
+            <div class="absolute bottom-0 left-0 w-80 h-80 bg-brand-emerald rounded-full filter blur-[80px]"></div>
+        </div>
+
+        <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold font-heading text-white mb-6">
+                Ready to Find Your Next Investment?
+            </h2>
+            <p class="text-xl text-slate-300 mb-10 max-w-2xl mx-auto">
+                Join 4,200+ investors who are finding deals faster than the manual searching crowd.
+            </p>
+
+            <form
+                class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto p-2 bg-white/10 backdrop-blur-sm rounded-2xl border border-white/10"
+                onsubmit="event.preventDefault(); alert('Thanks for your interest!');">
+                <input type="email" placeholder="Enter your email"
+                    class="flex-1 px-6 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-cyan"
+                    required />
+                <button
+                    class="bg-brand-cyan text-brand-navy font-bold px-8 py-3 rounded-xl hover:bg-white transition-colors">
+                    Get Started
+                </button>
+            </form>
+            <p class="text-sm text-slate-400 mt-4">Free 14-day trial. Cancel anytime.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <a href="#" class="text-2xl font-bold font-heading text-white flex items-center gap-2 mb-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-brand-cyan" viewBox="0 0 256 256">
+                            <path fill="currentColor"
+                                d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m45.66-101.66a8 8 0 0 1 0 11.32l-32 32a8 8 0 0 1-11.32-11.32l18.34-18.34H96a8 8 0 0 1 0-16h52.69l-18.35-18.34a8 8 0 0 1 11.32-11.32Z" />
+                        </svg>
+                        PropRadar
+                    </a>
+                    <p class="text-slate-400 mb-6">
+                        Automated real estate intelligence for serious investors. Stop searching, start closing.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6">Product</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="hover:text-brand-cyan transition-colors">Features</a></li>
+                        <li><a href="#" class="hover:text-brand-cyan transition-colors">Pricing</a></li>
+                        <li><a href="#" class="hover:text-brand-cyan transition-colors">How It Works</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6">Company</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="hover:text-brand-cyan transition-colors">About</a></li>
+                        <li><a href="#" class="hover:text-brand-cyan transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-brand-cyan transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6">Legal</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="hover:text-brand-cyan transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-brand-cyan transition-colors">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-centerGap-4">
+                <p>&copy; 2024 PropRadar. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
